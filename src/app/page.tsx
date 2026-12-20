@@ -1,7 +1,11 @@
 import Link from "next/link";
+import ProductCard from "@/components/ProductCard";
+import { getFeaturedProducts } from "@/lib/queries";
 import { siteConfig } from "@/config/site";
 
-export default function Home() {
+export default async function Home() {
+  const featured = await getFeaturedProducts();
+
   return (
     <>
       <section className="bg-brand text-sand">
@@ -25,10 +29,18 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16">
-        <h2 className="text-2xl font-bold">Los más vendidos</h2>
-        <p className="mt-2 text-brand/60">
-        (Fase 2).
-        </p>
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl font-bold">Los más vendidos</h2>
+          <Link href="/tienda" className="text-sm hover:text-accent">
+            Ver todos →
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+          {featured.map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
       </section>
     </>
   );
