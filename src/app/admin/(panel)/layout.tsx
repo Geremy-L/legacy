@@ -22,6 +22,9 @@ export default async function PanelLayout({
           <Link href="/admin" className="hover:text-accent">
             Panel
           </Link>
+          <Link href="/admin/productos" className="hover:text-accent">
+            Productos
+          </Link>
         </nav>
 
         <form action={logout} className="flex items-center gap-3">
