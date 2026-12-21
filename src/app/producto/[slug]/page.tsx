@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AddToCart from "@/components/AddToCart";
 import { getProductBySlug } from "@/lib/queries";
 import { formatPrice } from "@/lib/format";
 
@@ -49,31 +50,7 @@ export default async function ProductoPage({ params }: Props) {
             <p className="mt-6 text-brand/70">{product.description}</p>
           )}
 
-          {product.sizes.length > 0 && (
-            <div className="mt-6">
-              <h2 className="text-sm font-semibold uppercase tracking-wide">
-                Tallas
-              </h2>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {product.sizes.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-md border border-brand/20 px-3 py-1 text-sm"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <button
-            type="button"
-            disabled
-            className="mt-8 w-full cursor-not-allowed rounded-full bg-brand/40 px-8 py-3 font-semibold text-sand md:w-auto"
-          >
-            Agregar a la bolsa (Fase 3)
-          </button>
+          <AddToCart product={product} />
         </div>
       </div>
     </div>
