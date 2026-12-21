@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import CartButton from "./CartButton";
 
 export default function Header() {
   return (
@@ -29,12 +30,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <button
-          type="button"
-          className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-sand transition hover:bg-brand/85"
-        >
-          Mi bolsa (0)
-        </button>
+        <CartButton />
       </div>
     </header>
   );
